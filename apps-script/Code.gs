@@ -949,7 +949,7 @@ $('#setup').addEventListener('submit',e=>{e.preventDefault();savePeople([...e.ta
 $('#lg').addEventListener('click',e=>{if(e.target.id==='pe'){peopleEdit=true;board()}});
 $('#linkf').addEventListener('submit',e=>{
   e.preventDefault();
-  const m=$('#linku').value.match(/macros\\/s\\/([\\w-]{30,})/);
+  const m=$('#linku').value.match(/macros\\/(?:u\\/\\d+\\/)?s\\/([\\w-]{30,})/);
   if(!m){$('#linke').textContent='זה לא נראה כמו הקישור של Google. הוא צריך להתחיל ב-https://script.google.com/macros/s/';return}
   try{localStorage.setItem('car-show-link','1')}catch{}
   location.hash=m[1];location.reload();
